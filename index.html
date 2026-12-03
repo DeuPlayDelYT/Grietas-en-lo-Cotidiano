@@ -1,55 +1,234 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10121a">
+
     <title>Grietas en lo cotidiano</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            margin: 0;
-            padding: 40px 20px;
             background: #10121a;
             color: #f1eee8;
-            font-family: Arial, sans-serif;
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            max-width: 1100px;
+            margin: auto;
+            padding: 32px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d6bd91;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .edition {
+            color: #777987;
+            font-size: 0.75rem;
         }
 
         main {
-            max-width: 800px;
-            margin: 60px auto;
+            max-width: 1100px;
+            margin: 100px auto;
+            padding: 0 7%;
+        }
+
+        .eyebrow {
+            color: #d6bd91;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
         }
 
         h1 {
-            font-size: clamp(2.5rem, 8vw, 5rem);
+            max-width: 850px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 500;
+            line-height: 1.08;
+            letter-spacing: -2px;
         }
 
-        p {
-            color: #b6b7c2;
-            line-height: 1.7;
+        h1 span {
+            color: #d6bd91;
+        }
+
+        .description {
+            max-width: 550px;
+            margin-top: 35px;
+            color: #a7a9b5;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 42px;
         }
 
         button {
-            padding: 14px 22px;
-            border: 0;
-            border-radius: 10px;
+            padding: 15px 25px;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .primary {
+            border: 1px solid #d6bd91;
             background: #d6bd91;
             color: #171717;
-            font-weight: bold;
+        }
+
+        .primary:hover {
+            background: transparent;
+            color: #d6bd91;
+        }
+
+        .secondary {
+            border: 1px solid #383a45;
+            background: transparent;
+            color: #f1eee8;
+        }
+
+        .secondary:hover {
+            border-color: #d6bd91;
+        }
+
+        .divider {
+            margin-top: 110px;
+            border: 0;
+            border-top: 1px solid #292b35;
+        }
+
+        .intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            padding: 55px 0;
+        }
+
+        .intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 500;
+        }
+
+        .intro p {
+            color: #a7a9b5;
+            line-height: 1.9;
+        }
+
+        footer {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 7%;
+            border-top: 1px solid #292b35;
+            color: #777987;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 650px) {
+            main {
+                margin: 65px auto;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .divider {
+                margin-top: 75px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
         }
     </style>
 </head>
 
 <body>
+
+    <header>
+        <div class="logo">Grietas en lo cotidiano</div>
+        <div class="edition">1"D"</div>
+    </header>
+
     <main>
-        <p>Grietas en lo Cotidiano</p>
+        <section class="hero">
+            <p class="eyebrow">Una reflexión sobre la identidad</p>
 
-        <h1>La presión social: el miedo a ser diferente</h1>
+            <h1>
+                La presión social:
+                <span>el miedo a ser diferente...</span>
+            </h1>
 
-        <button>test</button>
+            <p class="description">
+                ¿Hasta qué punto nuestras decisiones son realmente nuestras?
+                Vivimos rodeados de expectativas, normas y opiniones que,
+                muchas veces, condicionan la forma en que pensamos,
+                actuamos y cómo nos vemos a nosotros mismos.
+            </p>
+
+            <div class="actions">
+                <button class="primary"
+                    onclick="document.querySelector('#reflexion').scrollIntoView({behavior:'smooth'})">
+                    Introducción
+                </button>
+
+                <button class="secondary"
+                    onclick="document.querySelector('#reflexion').scrollIntoView({behavior:'smooth'})">
+                    Integrantes
+                </button>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="intro" id="reflexion">
+            <h2>¿Y qué tal si el problema no fuera ser diferente?</h2>
+
+            <p>
+                Desde pequeños nos enseñaron a seguir lo que la sociedad
+                considera aceptable y acatar todas sus reglas. Pero, cuando nuestras ideas,
+                gustos o decisiones se alejan de esas expectativas, y
+                aparece una pregunta: ¿Estamos viviendo como queremos
+                o simplemente intentando encajar en la sociedad?
+            </p>
+        </section>
     </main>
 </body>
 </html>
