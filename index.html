@@ -1,248 +1,143 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#10121a">
-
-    <title>Grietas en lo cotidiano</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: #10121a;
-            color: #f1eee8;
-            font-family: 'DM Sans', sans-serif;
-            min-height: 100vh;
-        }
-
-        header {
-            max-width: 1100px;
-            margin: auto;
-            padding: 32px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            color: #d6bd91;
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .edition {
-            color: #777987;
-            font-size: 0.75rem;
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 100px auto;
-            padding: 0 7%;
-        }
-
-        .eyebrow {
-            color: #d6bd91;
-            font-size: 0.8rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 28px;
-        }
-
-        h1 {
-            max-width: 850px;
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3rem, 8vw, 6.5rem);
-            font-weight: 500;
-            line-height: 1.08;
-            letter-spacing: -2px;
-        }
-
-        h1 span {
-            color: #d6bd91;
-        }
-
-        .description {
-            max-width: 550px;
-            margin-top: 35px;
-            color: #a7a9b5;
-            font-size: 1.05rem;
-            line-height: 1.9;
-        }
-
-        .actions {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-top: 42px;
-        }
-
-        button {
-            padding: 15px 25px;
-            border-radius: 5px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: 0.25s ease;
-        }
-
-        .primary {
-            border: 1px solid #d6bd91;
-            background: #d6bd91;
-            color: #171717;
-        }
-
-        .primary:hover {
-            background: transparent;
-            color: #d6bd91;
-        }
-
-        .secondary {
-            border: 1px solid #383a45;
-            background: transparent;
-            color: #f1eee8;
-        }
-
-        .secondary:hover {
-            border-color: #d6bd91;
-        }
-
-        .divider {
-            margin-top: 110px;
-            border: 0;
-            border-top: 1px solid #292b35;
-        }
-
-        .intro {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            padding: 55px 0;
-        }
-
-        .intro h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            font-weight: 500;
-        }
-
-        .intro p {
-            color: #a7a9b5;
-            line-height: 1.9;
-        }
-
-        footer {
-            max-width: 1100px;
-            margin: auto;
-            padding: 30px 7%;
-            border-top: 1px solid #292b35;
-            color: #777987;
-            font-size: 0.8rem;
-        }
-
-        @media (max-width: 650px) {
-            main {
-                margin: 65px auto;
-            }
-
-            .intro {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .divider {
-                margin-top: 75px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                scroll-behavior: auto !important;
-                transition: none !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10121a">
+  <meta name="description" content="Micrositio filosófico: la presión social y el miedo a ser diferente.">
+  <title>Grietas en lo cotidiano | Inicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
 
-    <header>
-        <div class="logo">Grietas en lo cotidiano</div>
-        <div class="edition">1"D"</div>
-    </header>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Grietas en lo cotidiano, ir al inicio">Grietas en lo cotidiano</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span class="menu-toggle-label">Menú</span>
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-nav" id="site-navigation" aria-label="Navegación principal">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="secuencia-1.html">Secuencia 1</a>
+      <a href="secuencia-2.html">Secuencia 2</a>
+      <a href="secuencia-3.html">Secuencia 3</a>
+    </nav>
+  </header>
 
-    <main>
-        <section class="hero">
-            <p class="eyebrow">Una reflexión sobre la identidad</p>
+  <main id="contenido">
+    <section class="hero section-shell">
+      <p class="eyebrow">Micrositio filosófico · 1.º D</p>
+      <h1>La presión social:<br><span>el miedo a ser diferente.</span></h1>
+      <p class="lead">
+        ¿Hasta qué punto nuestras decisiones son realmente nuestras? Vivimos rodeados de expectativas,
+        normas y opiniones que pueden condicionar la forma en que pensamos, actuamos y nos vemos a nosotros mismos.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="secuencia-1.html">Explorar el problema <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="#bitacora">Consultar el avance</a>
+      </div>
+    </section>
 
-            <h1>
-                La presión social:
-                <span>el miedo a ser diferente...</span>
-            </h1>
+    <section class="section-shell intro-grid" aria-labelledby="pregunta-central">
+      <div>
+        <p class="eyebrow">La pregunta que nos guía</p>
+        <h2 id="pregunta-central">¿Y si el problema no fuera ser diferente?</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Desde pequeños aprendemos a reconocer lo que nuestro entorno considera aceptable. Sin embargo,
+          cuando nuestros gustos, ideas o decisiones se apartan de esas expectativas, aparece una duda:
+          ¿vivimos como queremos o simplemente intentamos encajar?
+        </p>
+        <p>
+          Este micrositio examina la presión social como una experiencia cotidiana y la convierte en una
+          oportunidad para cuestionar la identidad, la libertad y la necesidad de aceptación.
+        </p>
+      </div>
+    </section>
 
-            <p class="description">
-                ¿Hasta qué punto nuestras decisiones son realmente nuestras?
-                Vivimos rodeados de expectativas, normas y opiniones que,
-                muchas veces, condicionan la forma en que pensamos,
-                actuamos y cómo nos vemos a nosotros mismos.
-            </p>
+    <section class="section-shell" aria-labelledby="rutas-title">
+      <div class="section-heading">
+        <p class="eyebrow">Recorrido</p>
+        <h2 id="rutas-title">Cuatro páginas, una reflexión</h2>
+        <p class="muted">Cada sección desarrolla una parte del proceso filosófico.</p>
+      </div>
+      <div class="route-grid">
+        <a class="route-card" href="secuencia-1.html">
+          <span class="route-number">01</span>
+          <h3>De lo cotidiano al problema</h3>
+          <p>Identificamos una situación normalizada y los supuestos que la sostienen.</p>
+          <span class="route-link">Ir a la secuencia <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="route-card" href="secuencia-2.html">
+          <span class="route-number">02</span>
+          <h3>Laboratorio de preguntas</h3>
+          <p>Examinamos tres preguntas y las reformulamos para hacerlas filosóficamente fecundas.</p>
+          <span class="route-link">Ir a la secuencia <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="route-card" href="secuencia-3.html">
+          <span class="route-number">03</span>
+          <h3>De la experiencia a la pregunta</h3>
+          <p>Partimos de una experiencia real del equipo para formular una pregunta fundamental.</p>
+          <span class="route-link">Ir a la secuencia <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
 
-            <div class="actions">
-                <button class="primary"
-                    onclick="document.querySelector('#reflexion').scrollIntoView({behavior:'smooth'})">
-                    Introducción
-                </button>
+    <section class="section-shell" id="equipo" aria-labelledby="team-title">
+      <div class="section-heading">
+        <p class="eyebrow">Trabajo colaborativo</p>
+        <h2 id="team-title">Integrantes y responsabilidades</h2>
+        <p class="muted">La asignación de roles debe completarse antes de publicar. No dejen integrantes sin una responsabilidad definida.</p>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Tabla de integrantes y roles" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Integrante</th><th scope="col">Rol</th></tr></thead>
+          <tbody>
+            <tr><td>Derek Kaleb Barajas Santamaria</td><td>Por asignar</td></tr>
+            <tr><td>Pablo Raygoza Vázquez</td><td>Por asignar</td></tr>
+            <tr><td>Karla Guadalupe Chávez Ambrosio</td><td>Por asignar</td></tr>
+            <tr><td>Óscar López Chávez</td><td>Por asignar</td></tr>
+            <tr><td>Eythan Amir Aguilar Carrillo</td><td>Por asignar</td></tr>
+            <tr><td>Gabriel Magaña Baños</td><td>Por asignar</td></tr>
+            <tr><td>Emilio Airam Bernan Topete</td><td>Por asignar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note">Equipo de 7 integrantes: asignen los cinco roles obligatorios y distribuyan los roles opcionales de narración y producción multimedia. El rol de auditor de cierre corresponde a equipos de 8.</p>
+    </section>
 
-                <button class="secondary"
-                    onclick="document.querySelector('#integrantes').scrollIntoView({behavior:'smooth'})">
-                    Integrantes
-                </button>
-            </div>
-        </section>
+    <section class="section-shell" id="bitacora" aria-labelledby="log-title">
+      <div class="section-heading">
+        <p class="eyebrow">Seguimiento del proyecto</p>
+        <h2 id="log-title">Bitácora de avance</h2>
+        <p class="muted">Actualicen manualmente el estado de cada secuencia y vuelvan a publicar el sitio cuando hagan cambios.</p>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Bitácora de estado de las secuencias" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Apartado</th><th scope="col">Estado</th><th scope="col">Qué falta verificar</th></tr></thead>
+          <tbody>
+            <tr><td>Secuencia 1</td><td><span class="status status-progress">En proceso</span></td><td>Infografía insertada y supuestos revisados.</td></tr>
+            <tr><td>Secuencia 2</td><td><span class="status status-progress">En proceso</span></td><td>Tres diagnósticos y tres reformulaciones terminadas.</td></tr>
+            <tr><td>Secuencia 3</td><td><span class="status status-progress">En proceso</span></td><td>Experiencia real, podcast o historieta y conclusión.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note"><strong>Importante:</strong> los estados se editan en el archivo HTML antes de publicar; no se guardan automáticamente ni se sincronizan entre dispositivos.</p>
+    </section>
+  </main>
 
-        <hr class="divider">
-
-        <section class="intro" id="reflexion">
-            <h2>¿Y qué tal si el problema no fuera ser diferente?</h2>
-
-            <p>
-                Desde pequeños nos enseñaron a seguir lo que la sociedad
-                considera aceptable y acatar todas sus reglas. Pero, cuando nuestras ideas,
-                gustos o decisiones se alejan de esas expectativas, y
-                aparece una pregunta: ¿Estamos viviendo como queremos
-                o simplemente intentando encajar en la sociedad?
-            </p>
-        </section>
-
-        <hr class="divider">
-
-        <section class="integrantes" id="integrantes">
-            <h2>Integrantes:</h2>
-            <p>
-                Derek Kaleb Barajas Santamaria 
-                Pablo Raygoza Vázquez
-                Karla Guadalupe Chávez Ambrosio
-                Óscar López Chávez
-                Eythan Amir Aguilar Carrillo
-                Gabriel Magaña Baños
-                Emilio Airam Bernan Topete
-            </p>
-    </main>
+  <footer class="site-footer">
+    <span>Grietas en lo cotidiano|Pensamiento Filosófico</span>
+    <span>1.º D · <span data-current-year></span></span>
+  </footer>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Volver al inicio">↑</button>
 </body>
 </html>
+
