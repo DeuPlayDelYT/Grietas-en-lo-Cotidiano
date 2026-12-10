@@ -90,6 +90,11 @@
   const toastClose = document.querySelector("#review-toast-close");
   const saveState = document.querySelector("#review-save-state");
 
+  // Keep the toast outside the clipped main content area.
+  if (toast && toast.parentElement?.closest("main")) {
+    document.body.appendChild(toast);
+  }
+
   function readReviewState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
