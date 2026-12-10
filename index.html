@@ -127,108 +127,114 @@
     <!-- GLOSARIO INTERACTIVO -->
     <section class="section-shell interactive-section" aria-labelledby="glossary-title" id="glosario">
       <div class="section-heading">
-        <p class="eyebrow">Conceptos clave</p>
+        <p class="eyebrow">Conceptos clave · Explora</p>
         <h2 id="glossary-title">Un pequeño glosario para mirar distinto</h2>
-        <p class="muted">Abre cada concepto para descubrir qué significa y cómo aparece en la vida cotidiana.</p>
+        <p class="muted">Selecciona un concepto. Cada uno abre una definición y un ejemplo de la vida cotidiana.</p>
       </div>
 
-      <div class="concept-grid">
-        <details class="concept-card">
-          <summary>
-            <span><small>CONCEPTO 01</small><strong>Presión social</strong></span>
-            <span class="expand-indicator" aria-hidden="true">+</span>
-          </summary>
-          <div class="concept-content">
-            <p>Es la influencia que ejercen las expectativas y opiniones de otras personas sobre nuestras decisiones o comportamientos.</p>
-            <p><strong>Ejemplo:</strong> cambiar la manera de vestir para evitar críticas de un grupo.</p>
-          </div>
-        </details>
+      <div class="glossary-experience" data-glossary>
+        <div class="concept-tabs" role="tablist" aria-label="Conceptos del glosario">
+          <button class="concept-tab is-active" id="concept-tab-1" type="button" role="tab" aria-selected="true" aria-controls="glossary-panel" data-concept="0">
+            <span class="tab-number">01</span><span class="tab-name">Presión social</span><span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="concept-tab" id="concept-tab-2" type="button" role="tab" aria-selected="false" aria-controls="glossary-panel" tabindex="-1" data-concept="1">
+            <span class="tab-number">02</span><span class="tab-name">Identidad</span><span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="concept-tab" id="concept-tab-3" type="button" role="tab" aria-selected="false" aria-controls="glossary-panel" tabindex="-1" data-concept="2">
+            <span class="tab-number">03</span><span class="tab-name">Autenticidad</span><span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="concept-tab" id="concept-tab-4" type="button" role="tab" aria-selected="false" aria-controls="glossary-panel" tabindex="-1" data-concept="3">
+            <span class="tab-number">04</span><span class="tab-name">Libertad</span><span class="tab-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
 
-        <details class="concept-card">
-          <summary>
-            <span><small>CONCEPTO 02</small><strong>Identidad</strong></span>
-            <span class="expand-indicator" aria-hidden="true">+</span>
-          </summary>
-          <div class="concept-content">
-            <p>Es el conjunto de experiencias, ideas, valores, gustos y características con las que una persona se reconoce y construye quién es.</p>
-            <p><strong>Ejemplo:</strong> reconocer los intereses propios aunque no coincidan con los de las amistades.</p>
+        <article class="glossary-panel" id="glossary-panel" role="tabpanel" aria-labelledby="concept-tab-1" aria-live="polite">
+          <div class="glossary-visual" aria-hidden="true">
+            <span class="glossary-orbit orbit-one"></span>
+            <span class="glossary-orbit orbit-two"></span>
+            <span class="glossary-big-number" id="concept-number">01</span>
+            <span class="glossary-mark">CONCEPTO</span>
           </div>
-        </details>
+          <div class="glossary-copy">
+            <span class="glossary-kicker" id="concept-kicker">CONCEPTO 01 / 04</span>
+            <h3 id="concept-name">Presión social</h3>
+            <p id="concept-definition">Es la influencia que ejercen las expectativas y opiniones de otras personas sobre nuestras decisiones o comportamientos.</p>
+            <div class="example-box">
+              <span class="example-icon" aria-hidden="true">↳</span>
+              <div><span class="example-label">EN LA VIDA COTIDIANA</span><p id="concept-example">Cambiar la manera de vestir para evitar críticas de un grupo.</p></div>
+            </div>
+          </div>
+        </article>
 
-        <details class="concept-card">
-          <summary>
-            <span><small>CONCEPTO 03</small><strong>Autenticidad</strong></span>
-            <span class="expand-indicator" aria-hidden="true">+</span>
-          </summary>
-          <div class="concept-content">
-            <p>Consiste en expresarse y actuar de acuerdo con las convicciones propias, sin fingir una personalidad solo para obtener aprobación.</p>
-            <p><strong>Ejemplo:</strong> compartir una opinión con respeto aunque sea distinta a la mayoría.</p>
+        <div class="glossary-controls">
+          <div class="concept-progress-info"><strong id="concept-progress-text">01 <span>/ 04</span></strong><span>Conceptos explorados</span></div>
+          <div class="concept-progress-track" aria-hidden="true"><span id="concept-progress-fill"></span></div>
+          <div class="concept-navigation">
+            <button class="concept-nav-button" id="concept-prev" type="button" disabled>← Anterior</button>
+            <button class="concept-nav-button next" id="concept-next" type="button">Siguiente →</button>
           </div>
-        </details>
-
-        <details class="concept-card">
-          <summary>
-            <span><small>CONCEPTO 04</small><strong>Libertad</strong></span>
-            <span class="expand-indicator" aria-hidden="true">+</span>
-          </summary>
-          <div class="concept-content">
-            <p>Es la capacidad de tomar decisiones y actuar, considerando las circunstancias, la influencia del entorno y las consecuencias de nuestros actos.</p>
-            <p><strong>Ejemplo:</strong> elegir qué hacer por convicción y no únicamente por miedo al rechazo.</p>
-          </div>
-        </details>
+        </div>
       </div>
     </section>
 
     <!-- FRASES Y SUPUESTOS OCULTOS -->
     <section class="section-shell interactive-section" aria-labelledby="phrases-title" id="frases-cotidianas">
       <div class="section-heading">
-        <p class="eyebrow">Debajo de la superficie</p>
+        <p class="eyebrow">Debajo de la superficie · Descubre</p>
         <h2 id="phrases-title">Lo que hay detrás de una frase</h2>
-        <p class="muted">Algunas expresiones parecen inofensivas, pero pueden esconder ideas sobre lo que debemos ser o hacer. Abre cada frase para analizarla.</p>
+        <p class="muted">Toca una frase para revelar la idea que puede esconder y la pregunta filosófica que deja abierta.</p>
       </div>
 
-      <div class="phrase-grid">
-        <details class="phrase-card">
-          <summary>
-            <span class="phrase-label">FRASE 01</span>
-            <strong>«No seas tan raro»</strong>
-            <span class="expand-indicator" aria-hidden="true">+</span>
-          </summary>
-          <div class="phrase-content">
-            <span class="content-label">LO QUE PUEDE ESCONDER</span>
-            <p>Presenta la diferencia como algo negativo y supone que existe una sola forma aceptable de comportarse.</p>
-            <span class="content-label">PREGUNTA FILOSÓFICA</span>
-            <p class="reflection-question">¿Quién decide qué comportamiento se considera normal?</p>
-          </div>
-        </details>
+      <div class="phrase-experience">
+        <div class="phrase-progress-row">
+          <span class="phrase-progress-label">Tu exploración</span>
+          <strong id="phrase-progress-count">0 <span>/ 3</span> exploradas</strong>
+        </div>
+        <div class="phrase-progress-track" aria-hidden="true"><span id="phrase-progress-fill"></span></div>
 
-        <details class="phrase-card">
-          <summary>
-            <span class="phrase-label">FRASE 02</span>
-            <strong>«Todos lo hacen»</strong>
-            <span class="expand-indicator" aria-hidden="true">+</span>
-          </summary>
-          <div class="phrase-content">
-            <span class="content-label">LO QUE PUEDE ESCONDER</span>
-            <p>Utiliza la conducta de la mayoría como justificación, como si hacer algo popular lo volviera automáticamente correcto.</p>
-            <span class="content-label">PREGUNTA FILOSÓFICA</span>
-            <p class="reflection-question">¿Algo se vuelve correcto solo porque muchas personas lo hacen?</p>
-          </div>
-        </details>
+        <div class="phrase-grid">
+          <details class="phrase-card" data-phrase-card>
+            <summary>
+              <span class="phrase-card-top"><span class="phrase-label">FRASE 01</span><span class="phrase-state">Por descubrir</span></span>
+              <strong class="phrase-quote">«No seas tan raro»</strong>
+              <span class="phrase-card-bottom"><span class="phrase-action">Descubrir lo que esconde</span><span class="phrase-plus" aria-hidden="true">+</span></span>
+            </summary>
+            <div class="phrase-content">
+              <span class="content-label">LO QUE PUEDE ESCONDER</span>
+              <p>Presenta la diferencia como algo negativo y supone que existe una sola forma aceptable de comportarse.</p>
+              <span class="content-label">PREGUNTA FILOSÓFICA</span>
+              <p class="reflection-question">¿Quién decide qué comportamiento se considera normal?</p>
+            </div>
+          </details>
 
-        <details class="phrase-card">
-          <summary>
-            <span class="phrase-label">FRASE 03</span>
-            <strong>«¿Qué van a pensar de ti?»</strong>
-            <span class="expand-indicator" aria-hidden="true">+</span>
-          </summary>
-          <div class="phrase-content">
-            <span class="content-label">LO QUE PUEDE ESCONDER</span>
-            <p>Coloca la opinión ajena como medida principal para decidir y puede convertir el miedo a la crítica en una forma de control.</p>
-            <span class="content-label">PREGUNTA FILOSÓFICA</span>
-            <p class="reflection-question">¿Cuánto debería influir la opinión de los demás en nuestras decisiones?</p>
-          </div>
-        </details>
+          <details class="phrase-card" data-phrase-card>
+            <summary>
+              <span class="phrase-card-top"><span class="phrase-label">FRASE 02</span><span class="phrase-state">Por descubrir</span></span>
+              <strong class="phrase-quote">«Todos lo hacen»</strong>
+              <span class="phrase-card-bottom"><span class="phrase-action">Descubrir lo que esconde</span><span class="phrase-plus" aria-hidden="true">+</span></span>
+            </summary>
+            <div class="phrase-content">
+              <span class="content-label">LO QUE PUEDE ESCONDER</span>
+              <p>Utiliza la conducta de la mayoría como justificación, como si hacer algo popular lo volviera automáticamente correcto.</p>
+              <span class="content-label">PREGUNTA FILOSÓFICA</span>
+              <p class="reflection-question">¿Algo se vuelve correcto solo porque muchas personas lo hacen?</p>
+            </div>
+          </details>
+
+          <details class="phrase-card" data-phrase-card>
+            <summary>
+              <span class="phrase-card-top"><span class="phrase-label">FRASE 03</span><span class="phrase-state">Por descubrir</span></span>
+              <strong class="phrase-quote">«¿Qué van a pensar de ti?»</strong>
+              <span class="phrase-card-bottom"><span class="phrase-action">Descubrir lo que esconde</span><span class="phrase-plus" aria-hidden="true">+</span></span>
+            </summary>
+            <div class="phrase-content">
+              <span class="content-label">LO QUE PUEDE ESCONDER</span>
+              <p>Coloca la opinión ajena como medida principal para decidir y puede convertir el miedo a la crítica en una forma de control.</p>
+              <span class="content-label">PREGUNTA FILOSÓFICA</span>
+              <p class="reflection-question">¿Cuánto debería influir la opinión de los demás en nuestras decisiones?</p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
