@@ -80,7 +80,6 @@
 
   // Editable review board: persists only in this browser.
   const checks = [...document.querySelectorAll("[data-review-check]")];
-  const notes = [...document.querySelectorAll("[data-review-note]")];
   const countElement = document.querySelector("#review-count");
   const stateElement = document.querySelector("#review-state");
   const progress = document.querySelector("#review-progress");
@@ -108,8 +107,7 @@
     const data = { items: {} };
     checks.forEach((input) => {
       const id = input.dataset.reviewCheck;
-      const note = notes.find((field) => field.dataset.reviewNote === id);
-      data.items[id] = { checked: input.checked, note: note ? note.value : "Nada" };
+      data.items[id] = { checked: input.checked };
     });
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -136,8 +134,8 @@
     });
   }
 
-  function showReviewAlert(label, note) {
-    const message = `${label}: ${note.trim() || "Nada"}`;
+  function showReviewAlert(label) {
+    const message = `${label}: No falta nada`;
     if (toastMessage) toastMessage.textContent = message;
     if (toast) {
       toast.classList.add("is-visible");
@@ -170,8 +168,6 @@
       const item = stored.items[input.dataset.reviewCheck];
       if (!item) return;
       input.checked = Boolean(item.checked);
-      const note = notes.find((field) => field.dataset.reviewNote === input.dataset.reviewCheck);
-      if (note && typeof item.note === "string") note.value = item.note;
     });
   }
 
@@ -180,13 +176,11 @@
       saveReviewState();
       refreshReviewProgress();
       if (input.checked) {
-        const note = notes.find((field) => field.dataset.reviewNote === input.dataset.reviewCheck);
-        showReviewAlert(input.dataset.reviewLabel || "Casilla", note?.value || "Nada");
+        showReviewAlert(input.dataset.reviewLabel || "Casilla");
       }
     });
   });
 
-  notes.forEach((field) => field.addEventListener("input", saveReviewState));
   if (toastClose) toastClose.addEventListener("click", () => toast?.classList.remove("is-visible"));
   refreshReviewProgress();
   if (checks.length) saveReviewState();
