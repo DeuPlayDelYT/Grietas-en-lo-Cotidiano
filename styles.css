@@ -2093,3 +2093,138 @@ h1 span, h2 span {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================
+   GLOSARIO Y FRASES COTIDIANAS — elementos desplegables
+========================================================== */
+.interactive-section .section-heading { max-width: 760px; }
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.concept-card,
+.phrase-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #172541;
+  transition: border-color .22s ease, background .22s ease, transform .25s ease;
+}
+.concept-card:hover,
+.phrase-card:hover {
+  border-color: rgba(229,196,119,.42);
+  transform: translateY(-2px);
+}
+.concept-card[open],
+.phrase-card[open] {
+  border-color: rgba(229,196,119,.42);
+  background: #1a2a48;
+}
+.concept-card summary,
+.phrase-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 86px;
+  padding: 18px 20px;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+.concept-card summary::-webkit-details-marker,
+.phrase-card summary::-webkit-details-marker { display: none; }
+.concept-card summary > span:first-child { display: grid; gap: 5px; }
+.concept-card summary small,
+.phrase-label {
+  color: var(--accent);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+.concept-card summary strong,
+.phrase-card summary strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.expand-indicator {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: transform .25s ease, background .25s ease;
+}
+.concept-card[open] .expand-indicator,
+.phrase-card[open] .expand-indicator {
+  transform: rotate(45deg);
+  background: rgba(229,196,119,.09);
+}
+.concept-content,
+.phrase-content {
+  padding: 0 20px 20px;
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.75;
+  animation: detail-unfold .24s ease both;
+}
+.concept-content p,
+.phrase-content p { margin: 0 0 10px; }
+.concept-content p:last-child,
+.phrase-content p:last-child { margin-bottom: 0; }
+.concept-content strong { color: var(--text); }
+.phrase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.phrase-card summary {
+  min-height: 132px;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+}
+.phrase-card summary .expand-indicator {
+  position: absolute;
+  align-self: flex-end;
+  margin-top: -3px;
+}
+.phrase-card summary { position: relative; padding-right: 62px; }
+.content-label {
+  display: block;
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+}
+.phrase-content p + .content-label { margin-top: 16px; }
+.phrase-content .reflection-question {
+  color: var(--text);
+  font-weight: 600;
+}
+@keyframes detail-unfold {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .phrase-grid { grid-template-columns: 1fr; }
+  .phrase-card summary { min-height: 92px; }
+}
+@media (max-width: 560px) {
+  .concept-grid { grid-template-columns: 1fr; }
+  .concept-card summary, .phrase-card summary { padding: 16px; }
+  .concept-content, .phrase-content { padding: 0 16px 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concept-card, .phrase-card, .expand-indicator { transition: none !important; }
+  .concept-content, .phrase-content { animation: none !important; }
+}
