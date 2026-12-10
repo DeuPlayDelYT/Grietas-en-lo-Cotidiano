@@ -2228,3 +2228,481 @@ h1 span, h2 span {
   .concept-card, .phrase-card, .expand-indicator { transition: none !important; }
   .concept-content, .phrase-content { animation: none !important; }
 }
+
+
+/* ==========================================================
+   EXPERIENCIAS INTERACTIVAS — glosario por pestañas y frases
+========================================================== */
+.glossary-experience,
+.phrase-experience {
+  border: 1px solid rgba(229,196,119,.18);
+  border-radius: 12px;
+  background: #14233e;
+  padding: clamp(16px, 3vw, 24px);
+}
+
+.concept-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.concept-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px 12px;
+  border: 1px solid rgba(225,232,244,.12);
+  border-radius: 8px;
+  background: #1a2b49;
+  color: #c5cede;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease, color .2s ease;
+}
+
+.concept-tab:hover {
+  border-color: rgba(229,196,119,.42);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.concept-tab.is-active {
+  border-color: rgba(229,196,119,.58);
+  background: #263653;
+  color: #fff;
+  box-shadow: inset 0 -2px #e5c477;
+}
+
+.tab-number {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 6px;
+  background: rgba(255,255,255,.055);
+  color: #e5c477;
+  font-size: .7rem;
+  font-weight: 800;
+}
+
+.concept-tab.is-active .tab-number {
+  background: #e5c477;
+  color: #172541;
+}
+
+.tab-name {
+  overflow: hidden;
+  font-size: .82rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+.tab-arrow {
+  margin-left: auto;
+  color: #e5c477;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.concept-tab.is-active .tab-arrow {
+  opacity: 1;
+  transform: translate(0,0);
+}
+
+.glossary-panel {
+  display: grid;
+  grid-template-columns: minmax(170px, .72fr) minmax(0, 1.8fr);
+  min-height: 260px;
+  overflow: hidden;
+  border: 1px solid rgba(225,232,244,.12);
+  border-radius: 9px;
+  background: #1a2b49;
+}
+
+.glossary-visual {
+  position: relative;
+  display: grid;
+  min-height: 230px;
+  place-items: center;
+  overflow: hidden;
+  background: #20385c;
+}
+
+.glossary-big-number {
+  position: relative;
+  z-index: 1;
+  color: rgba(245,246,250,.94);
+  font-size: clamp(4.8rem, 10vw, 7.2rem);
+  font-weight: 800;
+  letter-spacing: -.09em;
+  line-height: 1;
+  text-shadow: 0 9px 25px rgba(0,0,0,.2);
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+.glossary-mark {
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  color: #e5c477;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.glossary-orbit {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(229,196,119,.24);
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleX(.66);
+  transition: transform .5s ease, border-color .5s ease;
+}
+
+.orbit-two {
+  width: 145px;
+  height: 220px;
+  transform: rotate(35deg) scaleX(.66);
+  border-color: rgba(255,255,255,.12);
+}
+
+.glossary-panel.is-changing .glossary-big-number {
+  animation: concept-pop .32s ease both;
+}
+
+.glossary-panel.is-changing .glossary-copy {
+  animation: concept-copy-in .3s ease both;
+}
+
+@keyframes concept-pop {
+  from { opacity: .2; transform: scale(.82) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes concept-copy-in {
+  from { opacity: .25; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.glossary-copy {
+  align-self: center;
+  padding: clamp(22px, 4vw, 38px);
+}
+
+.glossary-kicker {
+  color: #e5c477;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.glossary-copy h3 {
+  margin: 10px 0 12px;
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  letter-spacing: -.04em;
+}
+
+.glossary-copy > p {
+  max-width: 650px;
+  margin-bottom: 22px;
+  color: #c5cede;
+  line-height: 1.75;
+}
+
+.example-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-left: 2px solid #e5c477;
+  border-radius: 0 7px 7px 0;
+  background: rgba(229,196,119,.07);
+}
+
+.example-icon {
+  color: #e5c477;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.example-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #e5c477;
+  font-size: .63rem;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+}
+
+.example-box p {
+  margin: 0;
+  color: #e7ebf3;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.glossary-controls {
+  display: grid;
+  grid-template-columns: auto minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding-top: 17px;
+}
+
+.concept-progress-info {
+  display: grid;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.concept-progress-info strong {
+  color: #f5f6fa;
+  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.concept-progress-info strong span {
+  color: #8694ad;
+  font-weight: 500;
+}
+
+.concept-progress-info > span {
+  color: #93a2bb;
+  font-size: .67rem;
+}
+
+.concept-progress-track,
+.phrase-progress-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255,255,255,.09);
+}
+
+.concept-progress-track > span,
+.phrase-progress-track > span {
+  display: block;
+  width: 25%;
+  height: 100%;
+  border-radius: inherit;
+  background: #e5c477;
+  transition: width .3s ease;
+}
+
+.concept-navigation {
+  display: flex;
+  gap: 8px;
+}
+
+.concept-nav-button {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid rgba(225,232,244,.16);
+  border-radius: 7px;
+  background: transparent;
+  color: #d9e0ec;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease;
+}
+
+.concept-nav-button:hover:not(:disabled) {
+  border-color: rgba(229,196,119,.5);
+  background: rgba(229,196,119,.08);
+  color: #f5d995;
+}
+
+.concept-nav-button.next {
+  border-color: rgba(229,196,119,.45);
+  color: #f5d995;
+}
+
+.concept-nav-button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+/* Frases: tarjetas que registran cuáles ya fueron descubiertas. */
+.phrase-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.phrase-progress-label {
+  color: #aab7cc;
+  font-size: .76rem;
+}
+
+.phrase-progress-row strong {
+  color: #e5c477;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.phrase-progress-row strong span { color: #93a2bb; font-weight: 500; }
+.phrase-progress-track { margin-bottom: 16px; }
+.phrase-progress-track > span { width: 0; }
+
+.phrase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.phrase-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(225,232,244,.13);
+  border-radius: 9px;
+  background: #1a2b49;
+  transition: border-color .22s ease, transform .22s ease, background .22s ease;
+}
+
+.phrase-card:hover {
+  border-color: rgba(229,196,119,.45);
+  transform: translateY(-3px);
+}
+
+.phrase-card[open] {
+  border-color: rgba(229,196,119,.52);
+  background: #203453;
+}
+
+.phrase-card summary {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  padding: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.phrase-card summary::-webkit-details-marker { display: none; }
+
+.phrase-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.phrase-label {
+  color: #e5c477;
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.phrase-state {
+  color: #91a1ba;
+  font-size: .65rem;
+  transition: color .2s ease;
+}
+
+.phrase-card.is-explored .phrase-state { color: #e5c477; }
+
+.phrase-quote {
+  display: block;
+  max-width: 100%;
+  margin: auto 0;
+  color: #f5f6fa;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.3;
+}
+
+.phrase-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(225,232,244,.1);
+}
+
+.phrase-action {
+  color: #c5cede;
+  font-size: .74rem;
+  font-weight: 650;
+}
+
+.phrase-plus {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(229,196,119,.35);
+  border-radius: 50%;
+  color: #e5c477;
+  font-size: 1.1rem;
+  transition: transform .22s ease, background .22s ease;
+}
+
+.phrase-card[open] .phrase-plus {
+  transform: rotate(45deg);
+  background: rgba(229,196,119,.1);
+}
+
+.phrase-content {
+  padding: 0 18px 20px;
+  color: #c5cede;
+  font-size: .88rem;
+  line-height: 1.7;
+  animation: detail-unfold .22s ease both;
+}
+
+.phrase-content p { margin: 0; }
+.phrase-content .content-label { margin: 0 0 5px; }
+.phrase-content .content-label:not(:first-child) { margin-top: 17px; }
+.phrase-content .reflection-question { color: #f5e4b5; font-weight: 650; }
+
+@media (max-width: 900px) {
+  .concept-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phrase-grid { grid-template-columns: 1fr; }
+  .phrase-card summary { min-height: 140px; }
+}
+
+@media (max-width: 600px) {
+  .glossary-experience, .phrase-experience { padding: 12px; }
+  .concept-tabs { gap: 7px; }
+  .concept-tab { gap: 7px; padding: 10px 8px; }
+  .tab-name { font-size: .73rem; }
+  .tab-arrow { display: none; }
+  .glossary-panel { grid-template-columns: 1fr; }
+  .glossary-visual { min-height: 135px; }
+  .glossary-big-number { font-size: 4.3rem; }
+  .glossary-orbit { width: 125px; height: 125px; }
+  .orbit-two { width: 105px; height: 150px; }
+  .glossary-copy { padding: 20px 17px; }
+  .glossary-copy > p { margin-bottom: 16px; font-size: .9rem; }
+  .glossary-controls { grid-template-columns: 1fr auto; gap: 12px; }
+  .concept-progress-track { grid-column: 1 / -1; grid-row: 2; }
+  .concept-navigation { grid-column: 1 / -1; justify-content: space-between; }
+  .phrase-card summary { min-height: 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concept-tab, .phrase-card, .phrase-plus,
+  .concept-progress-track > span, .phrase-progress-track > span {
+    transition: none !important;
+  }
+  .glossary-panel.is-changing .glossary-big-number,
+  .glossary-panel.is-changing .glossary-copy,
+  .phrase-content { animation: none !important; }
+}
