@@ -52,13 +52,12 @@
   );
 
   if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-revealed");
-        observer.unobserve(entry.target);
+        // Se reinicia fuera de pantalla para que vuelva a animarse al subir o bajar.
+        entry.target.classList.toggle("is-revealed", entry.isIntersecting);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    }, { threshold: 0.08, rootMargin: "24px 0px 24px 0px" });
 
     revealTargets.forEach((element, index) => {
       element.classList.add("reveal-on-scroll");
