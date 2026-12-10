@@ -125,4 +125,122 @@
   document.querySelectorAll("[data-current-year]").forEach((element) => {
     element.textContent = String(new Date().getFullYear());
   });
+
+
+  // Interactive glossary: concept tabs, progress and previous/next controls.
+  const glossary = document.querySelector("[data-glossary]");
+  if (glossary) {
+    const concepts = [
+      {
+        name: "Presión social",
+        definition: "Es la influencia que ejercen las expectativas y opiniones de otras personas sobre nuestras decisiones o comportamientos.",
+        example: "Cambiar la manera de vestir para evitar críticas de un grupo."
+      },
+      {
+        name: "Identidad",
+        definition: "Es el conjunto de experiencias, ideas, valores, gustos y características con las que una persona se reconoce y construye quién es.",
+        example: "Reconocer los intereses propios aunque no coincidan con los de las amistades."
+      },
+      {
+        name: "Autenticidad",
+        definition: "Consiste en expresarse y actuar de acuerdo con las convicciones propias, sin fingir una personalidad solo para obtener aprobación.",
+        example: "Compartir una opinión con respeto aunque sea distinta a la mayoría."
+      },
+      {
+        name: "Libertad",
+        definition: "Es la capacidad de tomar decisiones y actuar, considerando las circunstancias, la influencia del entorno y las consecuencias de nuestros actos.",
+        example: "Elegir qué hacer por convicción y no únicamente por miedo al rechazo."
+      }
+    ];
+
+    const tabs = [...glossary.querySelectorAll("[data-concept]")];
+    const panel = glossary.querySelector("#glossary-panel");
+    const number = glossary.querySelector("#concept-number");
+    const kicker = glossary.querySelector("#concept-kicker");
+    const title = glossary.querySelector("#concept-name");
+    const definition = glossary.querySelector("#concept-definition");
+    const example = glossary.querySelector("#concept-example");
+    const counter = glossary.querySelector("#concept-progress-text");
+    const progressFill = glossary.querySelector("#concept-progress-fill");
+    const previous = glossary.querySelector("#concept-prev");
+    const next = glossary.querySelector("#concept-next");
+    let activeConcept = 0;
+
+    function selectConcept(index, moveFocus = false) {
+      activeConcept = Math.max(0, Math.min(concepts.length - 1, index));
+      const concept = concepts[activeConcept];
+      const formattedNumber = String(activeConcept + 1).padStart(2, "0");
+
+      tabs.forEach((tab, tabIndex) => {
+        const active = tabIndex === activeConcept;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active) panel.setAttribute("aria-labelledby", tab.id);
+      });
+
+      number.textContent = formattedNumber;
+      kicker.textContent = `CONCEPTO ${formattedNumber} / 04`;
+      title.textContent = concept.name;
+      definition.textContent = concept.definition;
+      example.textContent = concept.example;
+      counter.innerHTML = `${formattedNumber} <span>/ 04</span>`;
+      progressFill.style.width = `${((activeConcept + 1) / concepts.length) * 100}%`;
+      previous.disabled = activeConcept === 0;
+      next.disabled = activeConcept === concepts.length - 1;
+
+      panel.classList.remove("is-changing");
+      void panel.offsetWidth;
+      panel.classList.add("is-changing");
+
+      if (moveFocus) tabs[activeConcept].focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectConcept(index));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          const direction = event.key === "ArrowRight" ? 1 : -1;
+          const nextIndex = (activeConcept + direction + concepts.length) % concepts.length;
+          selectConcept(nextIndex, true);
+        }
+        if (event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+          selectConcept(event.key === "Home" ? 0 : concepts.length - 1, true);
+        }
+      });
+    });
+
+    previous.addEventListener("click", () => selectConcept(activeConcept - 1));
+    next.addEventListener("click", () => selectConcept(activeConcept + 1));
+    selectConcept(0);
+  }
+
+  // Phrase cards: mark each one as explored and update the small progress meter.
+  const phraseCards = [...document.querySelectorAll("[data-phrase-card]")];
+  const phraseCount = document.querySelector("#phrase-progress-count");
+  const phraseFill = document.querySelector("#phrase-progress-fill");
+
+  function refreshPhraseProgress() {
+    const explored = phraseCards.filter((card) => card.dataset.explored === "true").length;
+    if (phraseCount) phraseCount.innerHTML = `${explored} <span>/ ${phraseCards.length}</span> exploradas`;
+    if (phraseFill) phraseFill.style.width = phraseCards.length ? `${(explored / phraseCards.length) * 100}%` : "0%";
+  }
+
+  phraseCards.forEach((card) => {
+    card.addEventListener("toggle", () => {
+      if (card.open) {
+        card.dataset.explored = "true";
+        card.classList.add("is-explored");
+        const state = card.querySelector(".phrase-state");
+        const action = card.querySelector(".phrase-action");
+        if (state) state.textContent = "Explorada";
+        if (action) action.textContent = "Ocultar reflexión";
+      }
+      refreshPhraseProgress();
+    });
+  });
+  refreshPhraseProgress();
+
 })();
