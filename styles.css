@@ -1632,3 +1632,18 @@ h3 { letter-spacing: -.035em; }
     transition: none !important;
   }
 }
+
+
+/* Read-only completion note in the review board */
+.review-nothing {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid rgba(118, 228, 232, .16);
+  border-radius: 12px;
+  background: rgba(118, 228, 232, .055);
+  color: #a8dedb;
+  font-size: .86rem;
+  font-weight: 650;
+}
