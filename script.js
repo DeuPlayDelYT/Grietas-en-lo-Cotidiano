@@ -78,43 +78,24 @@
     });
   }
 
-  // Editable review board: persists only in this browser.
+  // Bitácora: casillas y progreso, sin avisos emergentes.
   const checks = [...document.querySelectorAll("[data-review-check]")];
   const countElement = document.querySelector("#review-count");
   const stateElement = document.querySelector("#review-state");
   const progress = document.querySelector("#review-progress");
   const fill = document.querySelector("#review-progress-fill");
-  const toast = document.querySelector("#review-toast");
-  const toastMessage = document.querySelector("#review-toast-message");
-  const toastClose = document.querySelector("#review-toast-close");
-  const saveState = document.querySelector("#review-save-state");
-
-  // Keep the toast outside the clipped main content area.
-  if (toast && toast.parentElement?.closest("main")) {
-    document.body.appendChild(toast);
-  }
 
   function readReviewState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       return raw ? JSON.parse(raw) : null;
-    } catch (error) {
-      return null;
-    }
+    } catch (error) { return null; }
   }
 
   function saveReviewState() {
     const data = { items: {} };
-    checks.forEach((input) => {
-      const id = input.dataset.reviewCheck;
-      data.items[id] = { checked: input.checked };
-    });
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      if (saveState) saveState.classList.remove("save-error");
-    } catch (error) {
-      if (saveState) saveState.classList.add("save-error");
-    }
+    checks.forEach((input) => { data.items[input.dataset.reviewCheck] = { checked: input.checked }; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (error) { /* Las casillas siguen funcionando. */ }
   }
 
   function refreshReviewProgress() {
@@ -124,7 +105,6 @@
     if (stateElement) stateElement.textContent = done === total ? "Todo está completo" : `${total - done} pendientes`;
     if (fill) fill.style.width = total ? `${(done / total) * 100}%` : "0%";
     if (progress) progress.setAttribute("aria-valuenow", String(done));
-
     checks.forEach((input) => {
       const row = input.closest("[data-review-row]");
       if (row) row.classList.toggle("is-checked", input.checked);
@@ -134,54 +114,12 @@
     });
   }
 
-  function showReviewAlert(label) {
-    const message = `${label}: No falta nada`;
-    if (toastMessage) toastMessage.textContent = message;
-    if (toast) {
-      toast.classList.add("is-visible");
-      window.clearTimeout(showReviewAlert.hideTimer);
-      showReviewAlert.hideTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 6500);
-    }
-
-    // Native notification appears only on the browser/device performing the action.
-    if ("Notification" in window) {
-      const send = () => {
-        if (Notification.permission === "granted") {
-          try {
-            new Notification("Trabajo revisado", {
-              body: message,
-              tag: `grietas-${label.toLowerCase().replace(/\s+/g, "-")}`
-            });
-          } catch (error) {
-            // The in-page alert remains available.
-          }
-        }
-      };
-      if (Notification.permission === "granted") send();
-      else if (Notification.permission === "default") Notification.requestPermission().then(send).catch(() => {});
-    }
-  }
-
   const stored = readReviewState();
-  if (stored?.items) {
-    checks.forEach((input) => {
-      const item = stored.items[input.dataset.reviewCheck];
-      if (!item) return;
-      input.checked = Boolean(item.checked);
-    });
-  }
-
-  checks.forEach((input) => {
-    input.addEventListener("change", () => {
-      saveReviewState();
-      refreshReviewProgress();
-      if (input.checked) {
-        showReviewAlert(input.dataset.reviewLabel || "Casilla");
-      }
-    });
+  if (stored?.items) checks.forEach((input) => {
+    const item = stored.items[input.dataset.reviewCheck];
+    if (item) input.checked = Boolean(item.checked);
   });
-
-  if (toastClose) toastClose.addEventListener("click", () => toast?.classList.remove("is-visible"));
+  checks.forEach((input) => input.addEventListener("change", () => { saveReviewState(); refreshReviewProgress(); }));
   refreshReviewProgress();
   if (checks.length) saveReviewState();
 
